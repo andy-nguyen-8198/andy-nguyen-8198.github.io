@@ -1,4 +1,4 @@
-# andy-nguyen-8198.github.io
+# anhnm-andy.github.io
 
 My personal site. Built with Next.js, Tailwind CSS, Motion and three.js, and exported as static files.
 
@@ -11,7 +11,10 @@ npm run dev
 
 ## Change the text
 
-Everything on the home page is in `content/site.ts`.
+- `content/site.ts`: name, experience, skills, certificates and links
+- `content/guides.ts`: video guides, each with a cover in `public/guides/`
+- `content/ai.ts`: AI projects and design principles
+- `content/models.ts`: the animated agent models
 
 ## Write a post
 

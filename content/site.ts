@@ -1,7 +1,7 @@
 // All text on the home page lives here. Posts are in content/posts/.
 
-export const siteUrl = "https://andy-nguyen-8198.github.io";
-export const github = "https://github.com/andy-nguyen-8198";
+export const siteUrl = "https://anhnm-andy.github.io";
+export const github = "https://github.com/anhnm-andy";
 export const linkedin = "https://www.linkedin.com/in/andy-nguyen8198/";
 export const socials = [
   { name: "YouTube", url: "https://www.youtube.com/@andylamaivn" },
@@ -17,6 +17,13 @@ export const fullName = `${name} (${nickname})`;
 export const role = "Technical Leader / AI Engineer";
 
 export const intro = "I lead engineering teams and build AI tools that take the slow, manual parts out of everyday work.";
+
+/** The short version, for a reader who is not technical. */
+export const overview = [
+  { title: "I build AI tools", text: "Four so far: one answers questions from company documents, one writes test cases, one spots project risks, and one is a team of AI agents that helps build software.", link: "See how they work", href: "#ai" },
+  { title: "I teach AI", text: "I make step-by-step guides that show how to get reliable work out of AI, with prompts and files to copy.", link: "See the guides", href: "#guides" },
+  { title: "I lead engineers", text: "I have led and built teams in Vietnam and the Philippines, on projects of up to 200 people.", link: "See my experience", href: "#work" },
+];
 
 export const about =
   "I've been building software since 2018, most of that time at FPT Software. The work has taken me to teams in Vietnam, Japan and the Philippines, from small groups to projects of 200 people. Much of it is moving old systems to new ones, and building the teams that do it.";
