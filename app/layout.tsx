@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
-import { intro, role, siteUrl } from "@/content/site";
+import { fullName, intro, role, siteUrl } from "@/content/site";
 import "./globals.css";
 
 const body = Be_Vietnam_Pro({
@@ -10,11 +10,11 @@ const body = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: `Andy Nguyễn, ${role}`,
+  title: `${fullName}, ${role}`,
   description: intro,
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: { type: "website", siteName: "Andy Nguyễn", title: `Andy Nguyễn, ${role}`, description: intro, images: { url: "/og.jpg", width: 1200, height: 630, alt: "Andy Nguyễn, Technical Leader / AI Engineer" } },
+  openGraph: { type: "website", siteName: fullName, title: `${fullName}, ${role}`, description: intro, images: { url: "/og.jpg", width: 1200, height: 630, alt: `${fullName}, ${role}` } },
   twitter: { card: "summary_large_image" },
 };
 

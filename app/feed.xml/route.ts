@@ -1,4 +1,4 @@
-import { siteUrl } from "@/content/site";
+import { fullName, siteUrl } from "@/content/site";
 import { getPosts } from "@/lib/posts";
 
 export const dynamic = "force-static";
@@ -11,6 +11,6 @@ export function GET() {
     return `<item><title>${esc(p.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`;
   });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Andy Nguyễn</title><link>${siteUrl}/</link><description>Writing by Andy Nguyễn</description>${items.join("")}</channel></rss>`;
+<rss version="2.0"><channel><title>${fullName}</title><link>${siteUrl}/</link><description>Writing by ${fullName}</description>${items.join("")}</channel></rss>`;
   return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }

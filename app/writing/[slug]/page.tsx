@@ -1,3 +1,4 @@
+import { fullName } from "@/content/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPosts().find((p) => p.slug === slug);
   if (!post) return { title: "Page not found", robots: { index: false } };
   return {
-    title: `${post.title}, by Andy Nguyễn`,
+    title: `${post.title}, by ${fullName}`,
     description: post.summary,
     alternates: { canonical: `/writing/${slug}/` },
     openGraph: { type: "article", title: post.title, description: post.summary, publishedTime: post.date, images: "/og.jpg" },
@@ -34,7 +35,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <main className="relative isolate mx-auto max-w-[44rem] px-5 pb-32 pt-10 sm:px-8 sm:pt-14">
       <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-10 h-[60vh] bg-[radial-gradient(50%_70%_at_50%_-20%,#7a3010,transparent)] opacity-60" />
-      <Link href="/" className="font-semibold hover:text-ember">Andy Nguyễn</Link>
+      <Link href="/" className="font-semibold hover:text-ember">{fullName}</Link>
       <article>
         <header className="pb-12 pt-20 sm:pt-28">
           <p className="flex items-center gap-3 text-muted">{post.topic}{post.draft && <Draft />}</p>

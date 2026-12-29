@@ -2,6 +2,12 @@
 
 export const siteUrl = "https://andy-nguyen-8198.github.io";
 export const github = "https://github.com/andy-nguyen-8198";
+export const linkedin = "https://www.linkedin.com/in/andy-nguyen8198/";
+
+export const name = "Anh Nguyen Minh";
+export const nickname = "Andy";
+/** For page titles and link previews. */
+export const fullName = `${name} (${nickname})`;
 
 export const role = "Technical Leader / AI Engineer";
 
