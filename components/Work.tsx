@@ -13,14 +13,14 @@ export function Work() {
                 <span>
                   <span className="block text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-ember">{job.role}</span>
                   <span className="block text-sm text-muted">{job.company}{job.place && `, ${job.place}`}</span>
-                  <span className="mt-2 block max-w-[62ch] text-[#c5cad8]">{job.summary}</span>
+                  <span className="mt-2 block max-w-[62ch] text-soft">{job.summary}</span>
                 </span>
                 <span aria-hidden="true" className="text-xl leading-7 text-muted transition-transform group-open:rotate-45 max-md:hidden">+</span>
                 <span className="text-sm font-medium text-ember group-open:hidden md:hidden">Show details</span>
               </summary>
               <div className="max-w-[62ch] pb-7 md:ml-60">
                 {job.details.length > 0 && (
-                  <ul className="mb-3 list-disc space-y-1.5 pl-5 text-[#c5cad8] marker:text-ember">
+                  <ul className="mb-3 list-disc space-y-1.5 pl-5 text-soft marker:text-ember">
                     {job.details.map((d) => <li key={d}>{d}</li>)}
                   </ul>
                 )}

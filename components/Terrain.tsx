@@ -120,7 +120,10 @@ export function Terrain() {
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.position.set(0, 7.2, 15.5);
-          camera.lookAt(0, 3.7, 0);
+          // On tall screens the text sits where the orb would pass, so the portrait is the only sun and just the lamp moves.
+          const tall = w < h;
+          orb.material.visible = glow.visible = !tall;
+          camera.lookAt(0, tall ? 6 : 4.6, 0);
           camera.updateProjectionMatrix();
           if (still.matches) render(0);
         };

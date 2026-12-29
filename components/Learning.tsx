@@ -14,7 +14,7 @@ export function Learning() {
             <ul className="mt-3">
               {c.items.map((item) => (
                 <li key={item.url}>
-                  <a href={item.url} target="_blank" rel="noreferrer" className="flex items-baseline justify-between gap-6 py-1.5 text-[#c5cad8] transition-colors hover:text-ember">
+                  <a href={item.url} target="_blank" rel="noreferrer" className="flex items-baseline justify-between gap-6 py-1.5 text-soft transition-colors hover:text-ember">
                     {item.name}<span aria-hidden="true" className="text-muted">↗</span>
                   </a>
                 </li>
@@ -27,7 +27,7 @@ export function Learning() {
           <ul className="mt-4 space-y-4">
             {education.map((e) => (
               <li key={e.school} className="flex items-baseline justify-between gap-6">
-                <p><span className="block text-[#c5cad8]">{e.subject}</span><span className="text-sm text-muted">{e.school}</span></p>
+                <p><span className="block text-soft">{e.subject}</span><span className="text-sm text-muted">{e.school}</span></p>
                 <p className="shrink-0 text-sm text-muted">{e.period}</p>
               </li>
             ))}

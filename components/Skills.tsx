@@ -8,7 +8,7 @@ export function Skills() {
         {skills.map((group) => (
           <div key={group.name}>
             <dt className="font-semibold text-ember">{group.name}</dt>
-            <dd className="mt-3"><ul className="space-y-1 text-[#c5cad8]">{group.items.map((s) => <li key={s}>{s}</li>)}</ul></dd>
+            <dd className="mt-3"><ul className="space-y-1 text-soft">{group.items.map((s) => <li key={s}>{s}</li>)}</ul></dd>
           </div>
         ))}
       </dl>

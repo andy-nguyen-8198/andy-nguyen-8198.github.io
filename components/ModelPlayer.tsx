@@ -3,7 +3,7 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { models } from "@/content/models";
-import { FlowArrow, columns, look } from "./Flow";
+import { RunFlow } from "./Flow";
 
 const STEP_MS = 3200;
 
@@ -60,29 +60,28 @@ export function ModelPlayer() {
       </div>
 
       <div className="mt-6 grid gap-x-12 gap-y-3 md:min-h-24 md:grid-cols-2">
-        <p className="text-[#c5cad8]">{model.summary}</p>
-        <p className="text-[#c5cad8]"><span className="font-semibold text-ink">Where I use it:</span> {model.usedIn}</p>
+        <p className="text-soft">{model.summary}</p>
+        <p className="text-soft"><span className="font-semibold text-ink">Where I use it:</span> {model.usedIn}</p>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-line p-4 sm:p-6">
+      <div className="mt-6 rounded-3xl bg-panel p-4 sm:p-8 lg:rounded-[2rem]">
         <p className="text-sm text-muted">Example: <span className="text-ink">{model.example}</span></p>
-        <ol key={id} className={`mt-5 grid gap-6 ${columns[model.nodes.length]}`}>
-          {model.nodes.map((n, i) => {
-            const active = now.node === i;
-            return (
-              <li key={n.label} aria-current={active ? "step" : undefined} className="relative">
-                {i > 0 && <FlowArrow lit={visited.has(i)} />}
-                <div className={`relative h-full overflow-hidden rounded-xl border px-3 py-3 transition-[opacity,box-shadow,scale] duration-300 lg:min-h-24 ${look[n.kind ?? "plain"]} ${active ? "lg:scale-[1.04] shadow-[0_0_0_2px_var(--color-ember),0_0_28px_rgb(255_154_82/0.35)]" : visited.has(i) ? "" : "opacity-45"}`}>
-                  <p className="text-[0.95rem] font-semibold leading-snug">{n.label}</p>
-                  {n.note && <p className="mt-1 text-sm leading-snug text-[#b4bacb]">{n.note}</p>}
-                  {active && playing && <span key={step} aria-hidden="true" className="step-timer absolute inset-x-0 bottom-0 h-1 bg-ember" style={{ animationDuration: `${STEP_MS}ms` }} />}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <div key={id} className="mt-7">
+          <RunFlow
+            steps={model.nodes}
+            active={now.node}
+            visited={visited}
+            timer={
+              <svg key={step} aria-hidden="true" viewBox="0 0 68 68" className="absolute -inset-1.5 size-[calc(100%+0.75rem)] -rotate-90" fill="none" strokeWidth="3">
+                <circle cx="34" cy="34" r="32" className="stroke-flame/30" />
+                <circle cx="34" cy="34" r="32" pathLength={1} strokeDasharray="1" className={`stroke-flame ${playing ? "step-timer" : ""}`} style={{ animationDuration: `${STEP_MS}ms` }} />
+              </svg>
+            }
+          />
+        </div>
+
         {/* Every note is laid out in the same cell, so the box is always as tall as the longest one. */}
-        <div aria-live={playing ? "off" : "polite"} className="mt-6 grid rounded-xl bg-panel p-5">
+        <div aria-live={playing ? "off" : "polite"} className="mt-6 grid rounded-xl bg-bg p-5">
           {model.run.map((r, i) => (
             <div key={i} aria-hidden={i !== step} className={`col-start-1 row-start-1 ${i === step ? "" : "invisible"}`}>
               <p className="text-sm text-muted">Step {i + 1} of {model.run.length}</p>

@@ -1,6 +1,8 @@
 // AI case studies. Public page: no client, product or project names, and no internal details.
 
-export type Step = { label: string; note?: string; kind?: "ai" | "person" };
+import type { IconName } from "@/components/Icon";
+
+export type Step = { label: string; icon: IconName; note?: string; kind?: "ai" | "person" };
 
 export type CaseStudy = {
   id: string;
@@ -27,12 +29,12 @@ export const cases: CaseStudy[] = [
     problem: "Answers were spread over several document stores. Support staff lost time searching guides and old tickets.",
     solution: "A chatbot that answers in several languages from the knowledge base, shows its sources and turns down questions outside its scope. It can also draft a new article from a support ticket.",
     flow: [
-      { label: "Question", note: "Any supported language" },
-      { label: "Normalise the query" },
-      { label: "Hybrid search", note: "By meaning and by keyword", kind: "ai" },
-      { label: "Rerank", note: "Cross-encoder, run locally", kind: "ai" },
-      { label: "Check the scope", note: "No evidence: refuse" },
-      { label: "Answer with sources", note: "Repeated questions are cached", kind: "ai" },
+      { label: "Question", icon: "chat", note: "Any supported language" },
+      { label: "Normalise the query", icon: "language" },
+      { label: "Hybrid search", icon: "search", note: "By meaning and by keyword", kind: "ai" },
+      { label: "Rerank", icon: "sort", note: "Cross-encoder, run locally", kind: "ai" },
+      { label: "Check the scope", icon: "shield", note: "No evidence: refuse" },
+      { label: "Answer with sources", icon: "quote", note: "Repeated questions are cached", kind: "ai" },
     ],
     result: "About 99% retrieval accuracy (Recall@6) and 94% answer accuracy. I measured both on a limited internal test set.",
     decisions: [
@@ -54,12 +56,12 @@ export const cases: CaseStudy[] = [
     problem: "QA engineers read long specifications by hand, wrote the test cases and tracked which requirement each one covered.",
     solution: "AI pulls requirements and business rules out of a specification, then writes test steps and expected results. An engineer reviews every case, and each save keeps a version.",
     flow: [
-      { label: "Specification", note: "DOCX or PDF" },
-      { label: "Extract requirements", kind: "ai" },
-      { label: "Coverage matrix", note: "Requirement to test" },
-      { label: "Write test cases", note: "Reuse first, then AI", kind: "ai" },
-      { label: "QA review", note: "Always required", kind: "person" },
-      { label: "Export", note: "CSV or XLSX, with an audit trail" },
+      { label: "Specification", icon: "document", note: "DOCX or PDF" },
+      { label: "Extract requirements", icon: "list", kind: "ai" },
+      { label: "Coverage matrix", icon: "grid", note: "Requirement to test" },
+      { label: "Write test cases", icon: "pencil", note: "Reuse first, then AI", kind: "ai" },
+      { label: "QA review", icon: "person", note: "Always required", kind: "person" },
+      { label: "Export", icon: "export", note: "CSV or XLSX, with an audit trail" },
     ],
     decisions: [
       "A pipeline, not an agent, with a review step that nobody can skip.",
@@ -80,10 +82,10 @@ export const cases: CaseStudy[] = [
     problem: "Project managers pieced together tickets and SLA status by hand to spot risks.",
     solution: "The assistant reads tickets and project data, then recommends what to do next from a project manager's point of view.",
     flow: [
-      { label: "Tickets and project data" },
-      { label: "Sync" },
-      { label: "Analyse and recommend", kind: "ai" },
-      { label: "Dashboard", note: "Shows the recommendations" },
+      { label: "Tickets and project data", icon: "ticket" },
+      { label: "Sync", icon: "sync" },
+      { label: "Analyse and recommend", icon: "bulb", kind: "ai" },
+      { label: "Dashboard", icon: "chart", note: "Shows the recommendations" },
     ],
     decisions: ["AI does the reasoning. Code calculates every number, so the figures stay exact."],
     safety: [],
@@ -97,12 +99,12 @@ export const cases: CaseStudy[] = [
     problem: "Turning old design documents in Excel, Word and PDF into new code depends heavily on the person reading them. It is slow and easy to get wrong.",
     solution: "Turn the documents into clean Markdown, add the team's conventions and framework rules, and have AI write a specification before it writes any code.",
     flow: [
-      { label: "Old design documents" },
-      { label: "Parse to Markdown", note: "Python" },
-      { label: "Add context", note: "Conventions, rules, templates" },
-      { label: "Architect role", note: "Writes the specification", kind: "ai" },
-      { label: "Developer role", note: "Writes the code", kind: "ai" },
-      { label: "Quality gate", note: "Syntax, linter, SonarQube" },
+      { label: "Old design documents", icon: "document" },
+      { label: "Parse to Markdown", icon: "list", note: "Python" },
+      { label: "Add context", icon: "layers", note: "Conventions, rules, templates" },
+      { label: "Architect role", icon: "compass", note: "Writes the specification", kind: "ai" },
+      { label: "Developer role", icon: "code", note: "Writes the code", kind: "ai" },
+      { label: "Quality gate", icon: "shield", note: "Syntax, linter, SonarQube" },
     ],
     decisions: ["The specification comes first and the code second, as two separate AI roles."],
     safety: ["Generated code has to pass syntax, linter and SonarQube checks."],

@@ -34,7 +34,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <main className="relative isolate mx-auto max-w-[44rem] px-5 pb-32 pt-10 sm:px-8 sm:pt-14">
-      <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-10 h-[60vh] bg-[radial-gradient(50%_70%_at_50%_-20%,#7a3010,transparent)] opacity-60" />
+      <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-10 h-[60vh] bg-[radial-gradient(50%_70%_at_50%_-20%,#ffb877,transparent)] opacity-50" />
       <Link href="/" className="font-semibold hover:text-ember">{fullName}</Link>
       <article>
         <header className="pb-12 pt-20 sm:pt-28">

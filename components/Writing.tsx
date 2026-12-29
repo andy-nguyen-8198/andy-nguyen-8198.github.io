@@ -4,7 +4,7 @@ import { longDate, type Post } from "@/lib/posts";
 export function Writing({ posts }: { posts: Post[] }) {
   if (posts.length === 0) return null;
   return (
-    <section id="writing" className="mx-auto max-w-5xl px-5 py-16 sm:py-24 sm:px-8">
+    <section id="writing" className="mx-auto max-w-6xl px-5 py-16 sm:py-24 sm:px-8">
       <h2 className="text-3xl leading-tight sm:text-4xl">Writing</h2>
         <ul className={`mt-12 grid gap-4 ${posts.length > 1 ? "md:grid-cols-2" : ""}`}>
           {posts.map((post) => (
