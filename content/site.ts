@@ -3,6 +3,11 @@
 export const siteUrl = "https://andy-nguyen-8198.github.io";
 export const github = "https://github.com/andy-nguyen-8198";
 export const linkedin = "https://www.linkedin.com/in/andy-nguyen8198/";
+export const socials = [
+  { name: "YouTube", url: "https://www.youtube.com/@andylamaivn" },
+  { name: "TikTok", url: "https://www.tiktok.com/@andyn8198" },
+  { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61594184844309" },
+];
 
 export const name = "Anh Nguyen Minh";
 export const nickname = "Andy";
@@ -13,16 +18,14 @@ export const role = "Technical Leader / AI Engineer";
 
 export const intro = "I lead engineering teams and build AI tools that take the slow, manual parts out of everyday work.";
 
-export const about = [
-  "I've been building software since 2018, most of that time at FPT Software. The work has taken me to teams in Vietnam, Japan and the Philippines, from small groups to projects of 200 people.",
-  "Much of it is moving old systems to new ones: RPG to Java and Angular, plain JavaScript to TypeScript. I also build teams, and I'm often the person others come to when something is hard to solve.",
-  "Now I work on AI: assistants that answer from a company's own knowledge, and agents that help teams write, test and review software.",
-];
+export const about =
+  "I've been building software since 2018, most of that time at FPT Software. The work has taken me to teams in Vietnam, Japan and the Philippines, from small groups to projects of 200 people. Much of it is moving old systems to new ones, and building the teams that do it.";
 
 export const skills = [
-  "LLM APIs", "RAG", "AI agents", "FastAPI", "pgvector",
-  "Java", "Spring Boot", "TypeScript", "Angular", "Vue", "React", "PHP", "Laravel", "C#", "ASP.NET",
-  "Python", "PostgreSQL", "MySQL", "Oracle", "SQL Server", "Docker", "AWS", "Azure", "Google Cloud", "Cypress",
+  { name: "AI", items: ["RAG and hybrid search", "Multi-agent workflows", "Prompt design", "Evaluation", "pgvector, Qdrant"] },
+  { name: "Backend", items: ["Java, Spring Boot", "Python, FastAPI", "C#, ASP.NET", "PHP, Laravel"] },
+  { name: "Frontend and testing", items: ["TypeScript", "Angular", "React", "Vue", "Cypress"] },
+  { name: "Cloud and data", items: ["AWS, Azure, Google Cloud", "Docker", "PostgreSQL, MySQL", "Oracle, SQL Server"] },
 ];
 
 export type Job = {
@@ -43,12 +46,7 @@ export const jobs: Job[] = [
     place: "Philippines",
     period: "December 2025 to now",
     summary: "Building AI tools for support, testing and project teams, from the first design to deployment.",
-    details: [
-      "A support assistant that answers from a company's own documents, cites its sources and drafts replies to tickets.",
-      "A testing tool that reads a specification and writes test cases for QA engineers to review and export.",
-      "An operations app that gathers updates from task boards and email, flags late or blocked work and drafts status reports.",
-      "A pipeline of AI agents that takes a request through analysis, design, coding, testing and review, and reuses lessons from past projects.",
-    ],
+    details: [],
     stack: ["Python", "FastAPI", "LLM APIs", "RAG", "Qdrant", "pgvector", "Angular", "React", "PostgreSQL", "Docker"],
   },
   {
@@ -155,58 +153,5 @@ export const certificates = [
     issuer: "University of Colorado System",
     issued: "July 2025",
     items: [{ name: "Developing an Agile Team", url: coursera("S4DC9RXZQGZP") }],
-  },
-];
-
-export type Project = {
-  id: "airline" | "polls" | "casting" | "coffee";
-  name: string;
-  year: string;
-  summary: string;
-  details: string;
-  stack: string[];
-  repo: string;
-};
-
-export const projects: Project[] = [
-  {
-    id: "airline",
-    name: "Airline Management System",
-    year: "2026",
-    summary: "Flights, airlines and airports in one place, fed by live aviation data.",
-    details:
-      "A Spring Boot application that pulls flight status, airline details and airport codes from the AirLabs API. It serves them through a Thymeleaf web interface and through REST endpoints.",
-    stack: ["Java 21", "Spring Boot", "Thymeleaf", "Docker"],
-    repo: `${github}/airline-management-system`,
-  },
-  {
-    id: "polls",
-    name: "Employee Polls",
-    year: "2024",
-    summary: "A React and Redux app where colleagues ask and answer polls.",
-    details:
-      "The final project of Udacity's React and Redux course. The front end, state handling and tests are built on top of the course's starter data.",
-    stack: ["React", "Redux", "JavaScript"],
-    repo: `${github}/reactjs-employees`,
-  },
-  {
-    id: "casting",
-    name: "Casting Agency API",
-    year: "2023",
-    summary: "The backend for a casting agency, written in Flask.",
-    details:
-      "The capstone of Udacity's Full Stack Developer Nanodegree: a Python API built with Flask and SQLAlchemy.",
-    stack: ["Python", "Flask", "SQLAlchemy"],
-    repo: `${github}/fullstack-develop-project5`,
-  },
-  {
-    id: "coffee",
-    name: "Coffee Shop",
-    year: "2023",
-    summary: "A drinks menu that shows each person only what their role allows.",
-    details:
-      "Customers see the drinks, baristas see the recipes and managers edit the menu. A Udacity project about identity and access: a Flask backend with Auth0 behind an Ionic front end.",
-    stack: ["TypeScript", "Python", "Auth0", "Ionic"],
-    repo: `${github}/full-stack-developer-project3`,
   },
 ];

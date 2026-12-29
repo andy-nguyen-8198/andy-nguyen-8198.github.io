@@ -1,8 +1,11 @@
+import { Agents } from "@/components/Agents";
+import { Cases } from "@/components/Cases";
 import { Contact } from "@/components/Contact";
-import { Dock } from "@/components/Dock";
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Learning } from "@/components/Learning";
 import { MotionSettings } from "@/components/MotionSettings";
-import { Projects } from "@/components/Projects";
+import { Skills } from "@/components/Skills";
 import { Work } from "@/components/Work";
 import { Writing } from "@/components/Writing";
 import { getPosts } from "@/lib/posts";
@@ -11,14 +14,17 @@ export default function Home() {
   const posts = getPosts();
   return (
     <MotionSettings>
+      <Header hasWriting={posts.length > 0} />
       <main>
         <Hero />
+        <Cases />
+        <Agents />
         <Work />
-        <Projects />
+        <Skills />
+        <Learning />
         <Writing posts={posts} />
         <Contact />
       </main>
-      <Dock hasWriting={posts.length > 0} />
     </MotionSettings>
   );
 }
