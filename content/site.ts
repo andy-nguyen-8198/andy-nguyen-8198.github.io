@@ -124,6 +124,40 @@ export const education = [
   { school: "University of Information Technology, VNU-HCM", subject: "Information Systems", period: "2016 to 2020" },
 ];
 
+const anthropic = (id: string) => `https://verify.skilljar.com/c/${id}`;
+const coursera = (id: string) => `https://www.coursera.org/account/accomplishments/verify/${id}`;
+
+// Each link opens the issuer's public page that confirms the certificate.
+export const certificates = [
+  {
+    issuer: "Anthropic",
+    issued: "May 2026",
+    items: [
+      { name: "Building with the Claude API", url: anthropic("ehnkg22ekceq") },
+      { name: "Claude Code in Action", url: anthropic("r55zs6djbdma") },
+      { name: "Model Context Protocol: Advanced Topics", url: anthropic("4noicipg5v66") },
+      { name: "Introduction to Model Context Protocol", url: anthropic("wtt9sgexbisw") },
+      { name: "Introduction to agent skills", url: anthropic("tco5vd47q7vb") },
+      { name: "Introduction to subagents", url: anthropic("axg785ga77qw") },
+      { name: "Introduction to Claude Cowork", url: anthropic("y8kgbdkwni74") },
+    ],
+  },
+  {
+    issuer: "Google Cloud",
+    issued: "July 2025",
+    items: [
+      { name: "Introduction to Generative AI", url: coursera("XCNSQOBP094X") },
+      { name: "Introduction to Large Language Models", url: coursera("J550R6J4WDYM") },
+      { name: "Introduction to Responsible AI", url: coursera("FQ97G1RE4ZD0") },
+    ],
+  },
+  {
+    issuer: "University of Colorado System",
+    issued: "July 2025",
+    items: [{ name: "Developing an Agile Team", url: coursera("S4DC9RXZQGZP") }],
+  },
+];
+
 export type Project = {
   id: "airline" | "polls" | "casting" | "coffee";
   name: string;

@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
-import { about, education, jobs, skills } from "@/content/site";
+import { about, certificates, education, jobs, skills } from "@/content/site";
 import { SpotlightGroup } from "./SpotlightGroup";
 
 export function Work() {
@@ -55,6 +55,27 @@ export function Work() {
               </li>
             ))}
           </ul>
+
+          <h3 className="mt-20 text-2xl">Certificates</h3>
+          <div className="mt-6 space-y-8">
+            {certificates.map((c) => (
+              <div key={c.issuer}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                  <h4 className="font-medium text-ember">{c.issuer}</h4>
+                  <p className="text-sm text-muted">{c.issued}</p>
+                </div>
+                <ul className="mt-2">
+                  {c.items.map((item) => (
+                    <li key={item.url} className="border-b border-line last:border-0">
+                      <a href={item.url} target="_blank" rel="noreferrer" className="flex items-baseline justify-between gap-6 py-2.5 transition-colors hover:text-ember">
+                        {item.name}<span aria-hidden="true" className="text-muted">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
